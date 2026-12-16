@@ -1,0 +1,32 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  A10000000000000000000001 = { isa = PBXBuildFile; fileRef = A10000000000000000000011; };
+  A10000000000000000000002 = { isa = PBXBuildFile; fileRef = A10000000000000000000012; };
+  A10000000000000000000003 = { isa = PBXBuildFile; fileRef = A10000000000000000000013; };
+  A10000000000000000000004 = { isa = PBXBuildFile; fileRef = A10000000000000000000014; };
+  A10000000000000000000011 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartLotteryAnalystApp.swift; sourceTree = "<group>"; };
+  A10000000000000000000012 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+  A10000000000000000000013 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+  A10000000000000000000014 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotteryStore.swift; sourceTree = "<group>"; };
+  A10000000000000000000020 = { isa = PBXGroup; children = (A10000000000000000000011,A10000000000000000000012,A10000000000000000000013,A10000000000000000000014,); path = SmartLotteryAnalyst; sourceTree = "<group>"; };
+  A10000000000000000000021 = { isa = PBXGroup; children = (A10000000000000000000020,); sourceTree = "<group>"; };
+  A10000000000000000000030 = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  A10000000000000000000031 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000001,A10000000000000000000002,A10000000000000000000003,A10000000000000000000004,); runOnlyForDeploymentPostprocessing = 0; };
+  A10000000000000000000032 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  A10000000000000000000040 = { isa = PBXNativeTarget; buildConfigurationList = A10000000000000000000050; buildPhases = (A10000000000000000000031,A10000000000000000000030,A10000000000000000000032,); buildRules = (); dependencies = (); name = SmartLotteryAnalyst; productName = SmartLotteryAnalyst; productReference = A10000000000000000000041; productType = "com.apple.product-type.application"; };
+  A10000000000000000000041 = { isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SmartLotteryAnalyst.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  A10000000000000000000042 = { isa = PBXGroup; children = (A10000000000000000000041,); name = Products; sourceTree = "<group>"; };
+  A10000000000000000000060 = { isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1500; }; buildConfigurationList = A10000000000000000000051; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en,Base,); mainGroup = A10000000000000000000021; productRefGroup = A10000000000000000000042; projectDirPath = ""; projectRoot = ""; targets = (A10000000000000000000040,); };
+  A10000000000000000000070 = { isa = XCBuildConfiguration; buildSettings = { IPHONEOS_DEPLOYMENT_TARGET = 16.0; PRODUCT_BUNDLE_IDENTIFIER = com.bifan1004.SmartLotteryAnalyst; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "智能彩票分析师"; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities"; }; name = Debug; };
+  A10000000000000000000071 = { isa = XCBuildConfiguration; buildSettings = { IPHONEOS_DEPLOYMENT_TARGET = 16.0; PRODUCT_BUNDLE_IDENTIFIER = com.bifan1004.SmartLotteryAnalyst; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "智能彩票分析师"; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities"; }; name = Release; };
+  A10000000000000000000072 = { isa = XCBuildConfiguration; buildSettings = {}; name = Debug; };
+  A10000000000000000000073 = { isa = XCBuildConfiguration; buildSettings = {}; name = Release; };
+  A10000000000000000000050 = { isa = XCConfigurationList; buildConfigurations = (A10000000000000000000070,A10000000000000000000071,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  A10000000000000000000051 = { isa = XCConfigurationList; buildConfigurations = (A10000000000000000000072,A10000000000000000000073,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+ };
+ rootObject = A10000000000000000000060;
+}
