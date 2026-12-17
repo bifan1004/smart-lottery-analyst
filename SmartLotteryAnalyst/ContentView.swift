@@ -27,7 +27,7 @@ struct ContentView: View {
 
                     if store.kind.isDigitGame {
                         positionSection
-                        dragSection
+                        if store.kind.isThreeDigitGame { dragSection }
                     }
 
                     recommendationSection
@@ -127,7 +127,7 @@ struct ContentView: View {
 
     private var positionSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            heading("直选定位参考", detail: "百位、十位、个位分别列出5个高频数字")
+            heading("直选定位参考", detail: store.kind == .plw ? "万位、千位、百位、十位、个位分别列出5个高频数字" : "百位、十位、个位分别列出5个高频数字")
             ForEach(store.positionPicks) { pick in
                 HStack {
                     Text(pick.position).font(.subheadline.weight(.semibold)).frame(width: 55, alignment: .leading)
@@ -142,11 +142,13 @@ struct ContentView: View {
                 .padding(9)
                 .background(.white.opacity(0.045), in: RoundedRectangle(cornerRadius: 10))
             }
-            Picker("组选玩法", selection: $store.playMode) {
-                ForEach(PlayMode.allCases) { mode in Text(mode.rawValue).tag(mode) }
+            if store.kind.isThreeDigitGame {
+                Picker("组选玩法", selection: $store.playMode) {
+                    ForEach(PlayMode.allCases) { mode in Text(mode.rawValue).tag(mode) }
+                }
+                .pickerStyle(.segmented)
+                .onChange(of: store.playMode) { _ in store.recalculate() }
             }
-            .pickerStyle(.segmented)
-            .onChange(of: store.playMode) { _ in store.recalculate() }
         }
     }
 
