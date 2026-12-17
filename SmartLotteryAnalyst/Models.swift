@@ -3,6 +3,7 @@ import Foundation
 enum LotteryKind: String, CaseIterable, Identifiable {
     case fc3d = "福彩3D"
     case pls = "排列三"
+    case plw = "排列五"
     case ssq = "双色球"
     case dlt = "大乐透"
     case kl8 = "快乐8"
@@ -12,6 +13,7 @@ enum LotteryKind: String, CaseIterable, Identifiable {
         switch self {
         case .fc3d: return "sd"
         case .pls: return "pls"
+        case .plw: return "plw"
         case .ssq: return "ssq"
         case .dlt: return "dlt"
         case .kl8: return "kl8"
@@ -20,11 +22,13 @@ enum LotteryKind: String, CaseIterable, Identifiable {
     var dataURL: URL {
         URL(string: "https://raw.githubusercontent.com/terry2010/china-lottery-caipiao-data/main/data/\(code).json")!
     }
-    var isDigitGame: Bool { self == .fc3d || self == .pls }
+    var isDigitGame: Bool { self == .fc3d || self == .pls || self == .plw }
+    var isThreeDigitGame: Bool { self == .fc3d || self == .pls }
     var zoneNames: [String] {
         switch self {
         case .fc3d: return ["百位", "十位", "个位"]
         case .pls: return ["百位", "十位", "个位"]
+        case .plw: return ["万位", "千位", "百位", "十位", "个位"]
         case .ssq: return ["红球", "蓝球"]
         case .dlt: return ["前区", "后区"]
         case .kl8: return ["选十号码池"]
@@ -33,6 +37,7 @@ enum LotteryKind: String, CaseIterable, Identifiable {
     var zoneRanges: [ClosedRange<Int>] {
         switch self {
         case .fc3d, .pls: return [0...9, 0...9, 0...9]
+        case .plw: return [0...9, 0...9, 0...9, 0...9, 0...9]
         case .ssq: return [1...33, 1...16]
         case .dlt: return [1...35, 1...12]
         case .kl8: return [1...80]
@@ -41,6 +46,7 @@ enum LotteryKind: String, CaseIterable, Identifiable {
     var zonePickCounts: [Int] {
         switch self {
         case .fc3d, .pls: return [1, 1, 1]
+        case .plw: return [1, 1, 1, 1, 1]
         case .ssq: return [6, 1]
         case .dlt: return [5, 2]
         case .kl8: return [20]
