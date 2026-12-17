@@ -6,6 +6,11 @@ on:
     branches:
       - main
 
+# Keep only the newest build for this branch.
+concurrency:
+  group: ios-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: macos-15
