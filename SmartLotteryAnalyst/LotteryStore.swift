@@ -135,14 +135,20 @@ final class LotteryStore: ObservableObject {
             positionPicks = zoneRankings.enumerated().map { index, values in
                 PositionPick(position: names[index], digits: Array(values.prefix(5)))
             }
-            let combined = (0...9).sorted { a, b in
-                let ca = counts.reduce(0.0) { total, zone in total + zone[a] }
-                let cb = counts.reduce(0.0) { total, zone in total + zone[b] }
-                return ca == cb ? a < b : ca > cb
+            if kind.isThreeDigitGame {
+                let combined = (0...9).sorted { a, b in
+                    let ca = counts.reduce(0.0) { total, zone in total + zone[a] }
+                    let cb = counts.reduce(0.0) { total, zone in total + zone[b] }
+                    return ca == cb ? a < b : ca > cb
+                }
+                bankerDigits = Array(combined.prefix(dragMode.bankerCount))
+                dragDigits = Array(combined.dropFirst(dragMode.bankerCount).prefix(dragMode.dragCount))
+                calculateDigitCandidates(counts: counts, sampleCount: sample.count)
+            } else {
+                bankerDigits = []
+                dragDigits = []
+                calculateFiveDigitCandidates(counts: counts, sampleCount: sample.count)
             }
-            bankerDigits = Array(combined.prefix(dragMode.bankerCount))
-            dragDigits = Array(combined.dropFirst(dragMode.bankerCount).prefix(dragMode.dragCount))
-            calculateDigitCandidates(counts: counts, sampleCount: sample.count)
         } else {
             positionPicks = []
             bankerDigits = []
@@ -175,6 +181,31 @@ final class LotteryStore: ObservableObject {
         candidates = Array(all.sorted {
             $0.score == $1.score ? $0.number < $1.number : $0.score > $1.score
         }.prefix(10))
+    }
+
+    private func calculateFiveDigitCandidates(counts: [[Double]], sampleCount: Int) {
+        let maxima = counts.map { max($0.max() ?? 1, 1) }
+        var ranked: [(digits: [Int], score: Double)] = []
+        func build(_ position: Int, _ digits: [Int], _ score: Double) {
+            if position == counts.count {
+                ranked.append((digits, score))
+                return
+            }
+            for digit in 0...9 {
+                let nextScore = score + counts[position][digit] / maxima[position] * 20
+                build(position + 1, digits + [digit], nextScore)
+            }
+        }
+        build(0, [], 0)
+        candidates = ranked.sorted {
+            $0.score == $1.score
+                ? $0.digits.lexicographicallyPrecedes($1.digits)
+                : $0.score > $1.score
+        }.prefix(10).map { item in
+            Candidate(number: item.digits.map(String.init).joined(),
+                      score: item.score,
+                      reason: "排列五五个位置分别按近\\(sampleCount)期加权频率评分")
+        }
     }
 
     private func calculateZoneCombinations() {
