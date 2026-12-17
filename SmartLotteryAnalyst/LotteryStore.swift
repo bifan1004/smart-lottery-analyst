@@ -204,7 +204,7 @@ final class LotteryStore: ObservableObject {
         }.prefix(10).map { item in
             Candidate(number: item.digits.map(String.init).joined(),
                       score: item.score,
-                      reason: "排列五五个位置分别按近\\(sampleCount)期加权频率评分")
+                      reason: "排列五五个位置分别按近\(sampleCount)期加权频率评分")
         }
     }
 
